@@ -8,14 +8,14 @@
 <title>MFlashKV · 中英论文阅读器</title>
 <style>
 :root{
-  color-scheme:light;--canvas:#f5f5f2;--surface:#fff;--ink:#192538;--muted:#536071;
-  --border:#dce1e4;--accent:#1d4e64;--soft:#eaf3f5;--paper:#fff;--hero:#152b38;
+  color-scheme:light;--canvas:#fff;--surface:#fff;--ink:#202124;--muted:#4f565d;
+  --border:#e1e3e5;--accent:#265579;--soft:#f2f5f7;--paper:#fff;
   --read-size:1.035rem;--reading-gap:clamp(1.4rem,3.2vw,3.4rem);
   font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;--canvas:#141826;--surface:#1b2234;--ink:#edf1fe;--muted:#b2bfd6;
-  --border:#343f58;--accent:#b1c3ff;--soft:#273759;--paper:#1b2234;--hero:#0d142e;
+  --border:#343f58;--accent:#b1c3ff;--soft:#273759;--paper:#141826;
 }
 :root[data-size="small"]{--read-size:.95rem}
 :root[data-size="large"]{--read-size:1.19rem}
@@ -32,21 +32,13 @@ button:hover,.action:hover,select:hover{border-color:var(--accent)}
 .skip{position:fixed;top:1rem;left:1rem;z-index:10;transform:translateY(-250%);background:var(--surface);padding:.5rem 1rem}
 .skip:focus{transform:none}
 .progress{position:fixed;inset:0 0 auto;height:3px;z-index:10;pointer-events:none}
-.progress span{display:block;height:100%;background:#e1a05d;transform:scaleX(0);transform-origin:left}
-.mast{background:var(--hero);color:#f1f4ff;overflow:hidden}
-.hero{max-width:1500px;margin:auto;padding:1.55rem clamp(1rem,4vw,4rem) 1.65rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,.65fr);gap:2.5rem;align-items:center}
-.hero-meta{color:#b7d3df;font:.8rem/1.5 ui-monospace,monospace;letter-spacing:.06em;margin:0 0 .85rem}
-.hero h1{margin:0;font:500 clamp(2.8rem,5.2vw,4.7rem)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.07em}
-.hero .subtitle{font-weight:600;font-size:clamp(1.05rem,2vw,1.36rem);margin:.55rem 0 .28rem}
-.hero .en-title{font:1.06rem/1.42 Georgia,serif;color:#c8d9df;margin:0;max-width:53ch}
-.hero a{color:#e4ebff}
-.hero .source{display:inline-block;margin-top:.65rem;font-size:.87rem}
-.flow{padding:1rem 1.25rem 1rem 1.4rem;border:1px solid #435f6d;border-radius:.72rem;background:#1a3544}
-.flow summary{cursor:pointer;font-size:.91rem;color:#e6f0f1;font-weight:650}.flow[open] summary{margin-bottom:.38rem}
-.flow a{display:grid;grid-template-columns:3.7rem 1fr;gap:.6rem;align-items:center;padding:.5rem 0;border-top:1px solid #435f6d;text-decoration:none;font-size:.91rem}
-.flow a:hover{text-decoration:underline}
-.flow b{font:.86rem ui-monospace,monospace;color:#ffd5a2}
-.shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(12rem,15.5rem) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);padding:1.2rem clamp(1rem,4vw,4rem) 5rem}
+.progress span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.paper-title{margin:0 0 1.15rem;padding:0 0 1rem;border-bottom:1px solid var(--border)}
+.paper-title h1{margin:.14rem 0 .29rem;font:650 clamp(1.37rem,2.45vw,2.2rem)/1.3 system-ui,sans-serif;letter-spacing:-.022em}
+.paper-title .en-title{font:1rem/1.4 Georgia,serif;color:var(--muted);margin:0;max-width:80ch}
+.paper-meta{color:var(--muted);font-size:.83rem;margin:.48rem 0 0}
+.paper-meta a{margin-left:.6rem}
+.shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(10.5rem,13rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.6rem);padding:1.15rem clamp(1rem,4vw,4rem) 5rem}
 .sidebar{position:sticky;top:var(--toolbar-offset,5rem);max-height:calc(100vh - var(--toolbar-offset,5rem) - 1rem);overflow:auto;align-self:start;scrollbar-width:thin}
 .sidebar summary{font-weight:700;cursor:pointer;padding:.4rem .65rem}
 .sidebar details>div{margin:.4rem 0 0;border-left:1px solid var(--border)}
@@ -54,32 +46,34 @@ button:hover,.action:hover,select:hover{border-color:var(--accent)}
 .sidebar a.sub{padding-left:1.45rem;font-size:.81rem}
 .sidebar a:hover,.sidebar a[aria-current="location"]{border-left-color:var(--accent);background:var(--soft);color:var(--accent)}
 main{min-width:0}
- .toolbar{position:sticky;top:0;z-index:4;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 3px 16px #11263612}
-.bar-row{max-width:1500px;margin:auto;display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;padding:.58rem clamp(1rem,4vw,4rem)}
-.brand{margin-right:.5rem;color:var(--ink);font:700 1.06rem Georgia,serif;letter-spacing:-.025em;text-decoration:none}
-.layout-controls{display:flex;flex-wrap:wrap;gap:.15rem;border:1px solid var(--border);background:var(--canvas);border-radius:.7rem;padding:.16rem;margin:0;min-width:0}
-.layout-controls button{font-size:.86rem;white-space:nowrap;border-color:transparent;background:transparent;padding:.28rem .49rem}
-.layout-controls button:hover{border-color:var(--border)}
-.layout-controls button[aria-pressed="true"]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 1px 4px #10233218}
+.toolbar{position:sticky;top:0;z-index:4;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar-row{max-width:1500px;margin:auto;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.28rem clamp(1rem,4vw,4rem)}
+.layout-controls{display:flex;gap:.04rem;border:0;padding:0;margin:0;min-width:0}
+.layout-controls button,.utilities>button,.settings summary{font-size:.88rem;white-space:nowrap;border:0;border-radius:0;background:transparent;padding:.44rem .57rem}
+.layout-controls button[aria-pressed="true"]{box-shadow:inset 0 -2px var(--accent);color:var(--accent);font-weight:700}
+.layout-controls button:hover,.utilities>button:hover,.settings summary:hover{background:var(--soft)}
 .split-mobile{display:none}
-.utilities{order:3;display:flex;gap:.35rem;align-items:center}
-.utilities button,.utilities a{font-size:.84rem;white-space:nowrap;text-decoration:none}
-.find{order:2;display:flex;align-items:center;gap:.35rem;flex:1 1 13rem;min-width:13rem;max-width:25rem;margin-left:auto}
-.find input{flex:1;min-width:0;padding:.32rem .55rem;background:var(--canvas);border:1px solid var(--border);border-radius:.45rem}
-.find button,.find output{font-size:.79rem;white-space:nowrap}
+.utilities{display:flex;align-items:center;gap:.1rem;margin-left:auto}
+.settings{position:relative}
+.settings summary{cursor:pointer}
+.settings-menu{position:absolute;right:0;top:100%;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:9rem;padding:.55rem;background:var(--surface);border:1px solid var(--border);border-radius:.35rem}
+.settings-menu button,.settings-menu a{font-size:.88rem;white-space:nowrap}
+.find{display:none;align-items:center;gap:.35rem;flex-basis:100%;max-width:34rem;margin:0 0 .35rem auto}
+.find.is-open{display:flex}
+.find input{flex:1;min-width:0;padding:.32rem .55rem;background:var(--canvas);border:1px solid var(--border);border-radius:.3rem}
+.find button,.find output{font-size:.8rem;white-space:nowrap}
 .find output{color:var(--muted)}
-#search-toggle{display:none}
-.reading-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);padding:.35rem clamp(1rem,3vw,2.6rem);color:var(--muted);font-size:.85rem;font-weight:650}
+.reading-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);padding:.25rem 0;color:var(--muted);font-size:.8rem;font-weight:600}
 .reading-key span{display:flex;gap:.5rem;align-items:center}
 .reading-key b{font:.73rem ui-monospace,monospace;color:var(--accent);border-radius:.25rem;background:var(--soft);padding:.16rem .31rem}
 .ltx_title_document,.ltx_authors,.ltx_tag_note,.ltx_report,.ltx_TOC,.ltx_page_break,.ltx_note_outer{display:none}
-.ltx_document section,.ltx_abstract,.glossary{margin:0 0 1.2rem;background:var(--paper);border:1px solid var(--border);border-radius:.85rem;padding:clamp(1rem,3vw,2.6rem)}
+.ltx_document section,.ltx_abstract,.glossary{margin:0 0 1.4rem;background:var(--paper);padding:0}
 .ltx_document section section{background:none;border:0;border-radius:0;margin:2rem 0 0;padding:0}
-.translated-title{margin:0 0 1rem;font-size:clamp(1.35rem,2.9vw,2.04rem);line-height:1.28;letter-spacing:-.025em}
+.translated-title{margin:.42rem 0 .65rem;font-size:clamp(1.25rem,2.1vw,1.65rem);line-height:1.32;letter-spacing:-.012em}
 .translated-title span[lang=en]{display:block;color:var(--muted);font:normal 1.01rem/1.45 Georgia,serif;letter-spacing:0;margin:.3rem 0}
 h3.translated-title{font-size:1.36rem}
 .original{font:500 .8rem system-ui;letter-spacing:0}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);align-items:start;padding:1rem 0;border-top:1px solid var(--border);overflow-wrap:break-word}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);align-items:start;padding:.85rem 0;border-top:1px solid var(--border);overflow-wrap:break-word}
 .pair p{margin:0}
 .en{min-width:0;font:var(--read-size)/1.78 Georgia,"Times New Roman",serif}
 .zh{min-width:0;font-size:var(--read-size);line-height:1.9}
@@ -94,7 +88,7 @@ h3.translated-title{font-size:1.36rem}
 .reveal-toggle{display:none;justify-self:start;font-size:.84rem;color:var(--accent);margin:0}
 .mode-reveal .reveal-toggle{display:inline-block}
 .search-hit{outline:2px solid var(--accent);outline-offset:4px;border-radius:.2rem}
-figure{margin:1.1rem 0;padding:.85rem;background:var(--canvas);border:1px solid var(--border);border-radius:.7rem}
+figure{margin:1.1rem 0;padding:.85rem;background:var(--canvas);border:1px solid var(--border);border-radius:.3rem}
 .ltx_figure>figure{display:inline-block;vertical-align:top;width:min(46%,29rem);margin:.4rem 1%;padding:.35rem;border:0}
 .figure-source{display:block;text-align:center}
 figure img{display:block;max-width:100%;height:auto;margin:auto;background:#fff}
@@ -128,48 +122,27 @@ dialog::backdrop{background:#0a112bb0}
 dialog h2{margin:0 0 .4rem}
 dialog p{margin:0 0 1.1rem}
 dialog form{text-align:right}
-@media(max-width:1050px){
-  .find{min-width:10rem}
-  .brand{display:none}
-}
 @media(max-width:950px){
-  .shell{grid-template-columns:minmax(0,1fr);gap:.5rem;padding-top:.7rem}
+  .shell{grid-template-columns:minmax(0,1fr);gap:.45rem;padding-top:.5rem}
   .sidebar{position:static;max-height:none}
+  .sidebar summary{padding:.25rem 0}
   .sidebar a,.sidebar a.sub{display:inline-block;padding:.24rem .5rem}
 }
-@media(max-width:710px){
-  .bar-row{gap:.35rem;padding:.45rem .7rem}
-  .utilities{gap:.25rem}
-  .utilities{order:2;margin-left:auto}
-  .find{order:3;display:none;max-width:none;flex-basis:100%;margin-left:0}
-  .find.is-open{display:flex}
-  #search-toggle{display:inline-block}
-}
 @media(max-width:675px){
-  .hero{grid-template-columns:1fr;padding:1.15rem 1rem;gap:.65rem}
-  .hero h1{font-size:clamp(2.7rem,12vw,3.7rem)}
-  .hero-meta{margin-bottom:.35rem}
-  .hero .en-title{font-size:.94rem}
-  .flow{padding:.54rem .75rem}
-  .flow a{padding:.25rem 0}
+  .bar-row{gap:.12rem;padding:.22rem .55rem}
+  .layout-controls button,.utilities>button,.settings summary{font-size:.8rem;padding:.38rem .35rem}
   .split-desktop{display:none}
   .split-mobile{display:inline}
-  .layout-controls button{font-size:.81rem;padding:.23rem .42rem}
-  .utilities button,.utilities a{font-size:.79rem;padding:.28rem .5rem}
   .pair,.gloss{grid-template-columns:1fr}
-  .pair{gap:.7rem;padding:.84rem 0}
-  .pair>.zh{border-inline-start:3px solid var(--border);padding-inline-start:.75rem}
+  .pair{gap:.68rem;padding:.73rem 0}
+  .pair>.zh{border-inline-start:2px solid var(--border);padding-inline-start:.68rem}
   .mode-zh .pair>.zh{border:0;padding:0}
   .reading-key{display:none}
   .ltx_figure>figure{width:100%;margin:.2rem 0}
 }
 @media print{
-  .toolbar,.sidebar,.progress,.original,.flow,.reveal-toggle{display:none!important}
-  .mast{background:#fff;color:#111}
-  .hero{display:block;padding:0}
-  .hero-meta,.hero .en-title,.hero .source{color:#222}
+  .toolbar,.sidebar,.progress,.original,.reveal-toggle{display:none!important}
   .shell{display:block;padding:0}
-  .ltx_document section,.ltx_abstract{border:0;padding:0}
   figure,.pair{break-inside:avoid}
 }
 </style>
@@ -179,7 +152,6 @@ dialog form{text-align:right}
 <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
 <div class="toolbar" role="region" aria-label="阅读工具">
 <div class="bar-row">
-<a class="brand" href="#top">MFlashKV</a>
 <div class="layout-controls" role="group" aria-label="阅读版式">
 <button type="button" data-mode="split" aria-pressed="true"><span class="split-desktop">并排</span><span class="split-mobile">对照</span></button>
 <button type="button" data-mode="stacked" aria-pressed="false">逐段</button>
@@ -189,9 +161,11 @@ dialog form{text-align:right}
 </div>
 <div class="utilities">
 <button type="button" id="search-toggle" aria-expanded="false" aria-controls="paper-search">搜索</button>
+<details class="settings" id="settings"><summary>选项</summary><div class="settings-menu">
 <button type="button" id="text-size" aria-label="更改正文字号">字号 · 标准</button>
 <button type="button" id="theme" aria-pressed="false">夜间</button>
-<a class="action" href="#glossary">术语</a>
+<a href="#glossary">术语表</a>
+</div></details>
 </div>
 <form class="find" id="paper-search" role="search">
 <input type="search" id="query" aria-label="搜索原文、译文和术语" placeholder="搜索原文、译文和术语">
@@ -199,24 +173,14 @@ dialog form{text-align:right}
 </form>
 </div>
 </div>
-<header class="mast" id="top"><div class="hero">
-<div>
-<p class="hero-meta">arXiv:2612.09588v1 · Xu et al. · 2026</p>
-<h1>MFlashKV</h1>
-<p class="subtitle">面向高性能稀疏注意力服务的大模型与存储基础设施协同设计</p>
-<p class="en-title" lang="en">LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving</p>
-<a class="source" href="https://arxiv.org/html/2612.09588v1">在 arXiv 阅读原文</a>
-</div>
-<details class="flow" id="flow" open>
-<summary>两层前瞻 · 解码时序</summary>
-<a href="#sec-5.1"><b>ℓ − 2</b><span>提前选出最终要读的 KV 块</span></a>
-<a href="#sec-5.2"><b>ℓ − 1</b><span>继续计算，同时读取未命中的块</span></a>
-<a href="#sec-5.4"><b>ℓ</b><span>目标层使用已就绪的 KV</span></a>
-</details>
-</div></header>
 <div class="shell">
 <nav class="sidebar" aria-label="章节目录"><details id="outline" open><summary>章节目录</summary><div><a class="" href="#abstract1">摘要</a><a class="" href="#sec-1">1 引言</a><a class="" href="#sec-2">2 稀疏注意力基础</a><a class="" href="#sec-3">3 研究动机</a><a class="" href="#sec-4">4 MFlashKV 总览</a><a class="sub" href="#sec-4.1">4.1 架构与请求生命周期</a><a class="sub" href="#sec-4.2">4.2 逐层时间预算与后文安排</a><a class="" href="#sec-5">5 前瞻选择：打开时间窗口</a><a class="sub" href="#sec-5.1">5.1 学习提前确定实际读取集合</a><a class="sub" href="#sec-5.2">5.2 调度选块与取数</a><a class="sub" href="#sec-5.3">5.3 让选块在窗口内完成</a><a class="sub" href="#sec-5.4">5.4 一个选中块对应一次 SSD 读取</a><a class="sub" href="#sec-5.5">5.5 训练与模型适配</a><a class="" href="#sec-6">6 MFlashKV 缓存规划器</a><a class="sub" href="#sec-6.1">6.1 提高平均命中率和最差层命中率</a><a class="sub" href="#sec-6.2">6.2 单层缓存规划</a><a class="sub" href="#sec-6.3">6.3 用预填充预热缓存</a><a class="" href="#sec-7">7 GPU 驱动的跨节点访问</a><a class="sub" href="#sec-7.1">7.1 GPU 驱动的 NVMe 队列</a><a class="sub" href="#sec-7.2">7.2 提前提交，在使用前完成</a><a class="" href="#sec-8">8 实验评估</a><a class="sub" href="#sec-8.1">8.1 实验设置</a><a class="sub" href="#sec-8.2">8.2 端到端服务性能</a><a class="sub" href="#sec-8.3">8.3 消融实验</a><a class="sub" href="#sec-8.4">8.4 模型质量与适配</a><a class="sub" href="#sec-8.5">8.5 GPU 驱动的 SSD 访问与扩展</a><a class="" href="#sec-9">9 讨论</a><a class="" href="#sec-10">10 相关工作</a><a class="" href="#sec-11">11 结论</a><a class="" href="#bib">参考文献</a><a href="#glossary">术语表</a></div></details></nav>
 <main id="reader" class="mode-split">
+<header class="paper-title">
+<h1>MFlashKV：面向高性能稀疏注意力服务的模型与存储协同设计</h1>
+<p class="en-title" lang="en">MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving</p>
+<p class="paper-meta">Xu et al. · 2026 · arXiv:2612.09588v1 <a href="https://arxiv.org/html/2612.09588v1">原文</a></p>
+</header>
 <div class="reading-key" aria-hidden="true"><span><b>EN</b>英文原文</span><span><b>中</b>中文翻译</span></div>
 <article class="ltx_document ltx_authors_1line" lang="en">
 <div id="p1" class="ltx_para">
@@ -2021,7 +1985,7 @@ const searchForm = document.querySelector("#paper-search");
 const query = document.querySelector("#query");
 const status = document.querySelector("#search-status");
 const searchToggle = document.querySelector("#search-toggle");
-const narrowSearch = matchMedia("(max-width: 710px)");
+
 function showSearch(open) {
   searchForm.classList.toggle("is-open", open);
   searchToggle.setAttribute("aria-expanded", String(open));
@@ -2032,9 +1996,8 @@ addEventListener("keydown", event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.key === "/" && !event.target.closest("input, textarea, select, [contenteditable]")) {
     event.preventDefault();
-    if (narrowSearch.matches) showSearch(true);
-    else query.focus();
-  } else if (event.key === "Escape" && event.target === query && narrowSearch.matches) {
+    showSearch(true);
+  } else if (event.key === "Escape" && event.target === query) {
     showSearch(false);
     searchToggle.focus();
   }
@@ -2114,9 +2077,11 @@ setSize(Math.max(0, sizes.indexOf(recall("size"))));
 const mobile = matchMedia("(max-width: 950px)");
 const outline = document.querySelector("#outline");
 if (mobile.matches) outline.open = false;
-const narrowPage = matchMedia("(max-width: 675px)");
-const flow = document.querySelector("#flow");
-if (narrowPage.matches) flow.open = false;
+const settings = document.querySelector("#settings");
+settings.querySelector("a").addEventListener("click", () => { settings.open = false; });
+document.addEventListener("click", event => {
+  if (settings.open && !settings.contains(event.target)) settings.open = false;
+});
 const links = Array.from(outline.querySelectorAll("a"));
 const anchors = links.map(link => document.getElementById(link.hash.slice(1)));
 const progress = document.querySelector("#progress-fill");
