@@ -9,6 +9,7 @@ menu:
   tags: /tags/ || fa fa-tags
   categories: /categories/ || fa fa-th
   archives: /archives/ || fa fa-archive
+  MFlashKV: /papers/mflashkv/ || fa fa-book-open
 
 menu_settings:
   icons: true
