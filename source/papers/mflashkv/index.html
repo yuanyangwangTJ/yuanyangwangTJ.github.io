@@ -39,9 +39,10 @@ button:hover,.action:hover,select:hover{border-color:var(--accent)}
 .paper-meta{color:var(--muted);font-size:.83rem;margin:.48rem 0 0}
 .paper-meta a{margin-left:.6rem}
 .shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(10.5rem,13rem) minmax(0,1fr);gap:clamp(1rem,3vw,2.6rem);padding:1.15rem clamp(1rem,4vw,4rem) 5rem}
+.shell.directory-hidden{grid-template-columns:minmax(0,1fr)}
 .sidebar{position:sticky;top:var(--toolbar-offset,5rem);max-height:calc(100vh - var(--toolbar-offset,5rem) - 1rem);overflow:auto;align-self:start;scrollbar-width:thin}
-.sidebar summary{font-weight:700;cursor:pointer;padding:.4rem .65rem}
-.sidebar details>div{margin:.4rem 0 0;border-left:1px solid var(--border)}
+.sidebar-title{font-weight:700;font-size:.95rem;margin:.25rem .65rem}
+.sidebar>div{margin:.4rem 0 0;border-left:1px solid var(--border)}
 .sidebar a{display:block;text-decoration:none;color:var(--muted);padding:.27rem .6rem;border-left:2px solid transparent;font-size:.875rem}
 .sidebar a.sub{padding-left:1.45rem;font-size:.81rem}
 .sidebar a:hover,.sidebar a[aria-current="location"]{border-left-color:var(--accent);background:var(--soft);color:var(--accent)}
@@ -57,13 +58,18 @@ main{min-width:0}
 .settings{position:relative}
 .settings summary{cursor:pointer}
 .settings-menu{position:absolute;right:0;top:100%;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:9rem;padding:.55rem;background:var(--surface);border:1px solid var(--border);border-radius:.35rem}
+.column-width{width:min(12.5rem,72vw);font-size:.85rem;border-bottom:1px solid var(--border);padding:0 0 .5rem}
+.column-width label{display:block;font-weight:600}
+.column-width input{width:100%;margin:.35rem 0 .1rem;accent-color:var(--accent)}
+.column-width output{color:var(--muted)}
+.utilities>button[aria-expanded="true"]{color:var(--accent)}
 .settings-menu button,.settings-menu a{font-size:.88rem;white-space:nowrap}
 .find{display:none;align-items:center;gap:.35rem;flex-basis:100%;max-width:34rem;margin:0 0 .35rem auto}
 .find.is-open{display:flex}
 .find input{flex:1;min-width:0;padding:.32rem .55rem;background:var(--canvas);border:1px solid var(--border);border-radius:.3rem}
 .find button,.find output{font-size:.8rem;white-space:nowrap}
 .find output{color:var(--muted)}
-.reading-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);padding:.25rem 0;color:var(--muted);font-size:.8rem;font-weight:600}
+.reading-key{display:grid;grid-template-columns:minmax(0,var(--english-column,1fr)) minmax(0,var(--chinese-column,1fr));gap:var(--reading-gap);padding:.25rem 0;color:var(--muted);font-size:.8rem;font-weight:600}
 .reading-key span{display:flex;gap:.5rem;align-items:center}
 .reading-key b{font:.73rem ui-monospace,monospace;color:var(--accent);border-radius:.25rem;background:var(--soft);padding:.16rem .31rem}
 .ltx_title_document,.ltx_authors,.ltx_tag_note,.ltx_report,.ltx_TOC,.ltx_page_break,.ltx_note_outer{display:none}
@@ -73,7 +79,7 @@ main{min-width:0}
 .translated-title span[lang=en]{display:block;color:var(--muted);font:normal 1.01rem/1.45 Georgia,serif;letter-spacing:0;margin:.3rem 0}
 h3.translated-title{font-size:1.36rem}
 .original{font:500 .8rem system-ui;letter-spacing:0}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--reading-gap);align-items:start;padding:.85rem 0;border-top:1px solid var(--border);overflow-wrap:break-word}
+.pair{display:grid;grid-template-columns:minmax(0,var(--english-column,1fr)) minmax(0,var(--chinese-column,1fr));gap:var(--reading-gap);align-items:start;padding:.85rem 0;border-top:1px solid var(--border);overflow-wrap:break-word}
 .pair p{margin:0}
 .en{min-width:0;font:var(--read-size)/1.78 Georgia,"Times New Roman",serif}
 .zh{min-width:0;font-size:var(--read-size);line-height:1.9}
@@ -133,7 +139,7 @@ dialog form{text-align:right}
 @media(max-width:950px){
   .shell{grid-template-columns:minmax(0,1fr);gap:.45rem;padding-top:.5rem}
   .sidebar{position:static;max-height:none}
-  .sidebar summary{padding:.25rem 0}
+  .sidebar-title{margin:.25rem 0}
   .sidebar a,.sidebar a.sub{display:inline-block;padding:.24rem .5rem}
 }
 @media(max-width:675px){
@@ -170,8 +176,14 @@ dialog form{text-align:right}
 <button type="button" data-mode="en" aria-pressed="false">英文</button>
 </div>
 <div class="utilities">
+<button type="button" id="directory-toggle" aria-controls="paper-directory" aria-expanded="true">目录</button>
 <button type="button" id="search-toggle" aria-expanded="false" aria-controls="paper-search">搜索</button>
 <details class="settings" id="settings"><summary>选项</summary><div class="settings-menu">
+<div class="column-width" id="column-width" hidden>
+<label for="column-balance">对照栏宽</label>
+<input type="range" id="column-balance" min="30" max="70" value="50" aria-describedby="column-balance-value">
+<output id="column-balance-value" for="column-balance">英文 50% · 中文 50%</output>
+</div>
 <button type="button" id="text-size" aria-label="更改正文字号">字号 · 标准</button>
 <button type="button" id="theme" aria-pressed="false">夜间</button>
 <a href="#glossary">术语表</a>
@@ -184,7 +196,7 @@ dialog form{text-align:right}
 </div>
 </div>
 <div class="shell">
-<nav class="sidebar" aria-label="章节目录"><details id="outline" open><summary>章节目录</summary><div><a class="" href="#abstract1">摘要</a><a class="" href="#sec-1">1 引言</a><a class="" href="#sec-2">2 稀疏注意力基础</a><a class="" href="#sec-3">3 研究动机</a><a class="" href="#sec-4">4 MFlashKV 总览</a><a class="sub" href="#sec-4.1">4.1 架构与请求生命周期</a><a class="sub" href="#sec-4.2">4.2 逐层时间预算与后文安排</a><a class="" href="#sec-5">5 前瞻选择：打开时间窗口</a><a class="sub" href="#sec-5.1">5.1 学习提前确定实际读取集合</a><a class="sub" href="#sec-5.2">5.2 调度选块与取数</a><a class="sub" href="#sec-5.3">5.3 让选块在窗口内完成</a><a class="sub" href="#sec-5.4">5.4 一个选中块对应一次 SSD 读取</a><a class="sub" href="#sec-5.5">5.5 训练与模型适配</a><a class="" href="#sec-6">6 MFlashKV 缓存规划器</a><a class="sub" href="#sec-6.1">6.1 提高平均命中率和最差层命中率</a><a class="sub" href="#sec-6.2">6.2 单层缓存规划</a><a class="sub" href="#sec-6.3">6.3 用预填充预热缓存</a><a class="" href="#sec-7">7 GPU 驱动的跨节点访问</a><a class="sub" href="#sec-7.1">7.1 GPU 驱动的 NVMe 队列</a><a class="sub" href="#sec-7.2">7.2 提前提交，在使用前完成</a><a class="" href="#sec-8">8 实验评估</a><a class="sub" href="#sec-8.1">8.1 实验设置</a><a class="sub" href="#sec-8.2">8.2 端到端服务性能</a><a class="sub" href="#sec-8.3">8.3 消融实验</a><a class="sub" href="#sec-8.4">8.4 模型质量与适配</a><a class="sub" href="#sec-8.5">8.5 GPU 驱动的 SSD 访问与扩展</a><a class="" href="#sec-9">9 讨论</a><a class="" href="#sec-10">10 相关工作</a><a class="" href="#sec-11">11 结论</a><a class="" href="#bib">参考文献</a><a href="#glossary">术语表</a></div></details></nav>
+<nav class="sidebar" id="paper-directory" aria-label="章节目录"><h2 class="sidebar-title">章节目录</h2><div><a class="" href="#abstract1">摘要</a><a class="" href="#sec-1">1 引言</a><a class="" href="#sec-2">2 稀疏注意力基础</a><a class="" href="#sec-3">3 研究动机</a><a class="" href="#sec-4">4 MFlashKV 总览</a><a class="sub" href="#sec-4.1">4.1 架构与请求生命周期</a><a class="sub" href="#sec-4.2">4.2 逐层时间预算与后文安排</a><a class="" href="#sec-5">5 前瞻选择：打开时间窗口</a><a class="sub" href="#sec-5.1">5.1 学习提前确定实际读取集合</a><a class="sub" href="#sec-5.2">5.2 调度选块与取数</a><a class="sub" href="#sec-5.3">5.3 让选块在窗口内完成</a><a class="sub" href="#sec-5.4">5.4 一个选中块对应一次 SSD 读取</a><a class="sub" href="#sec-5.5">5.5 训练与模型适配</a><a class="" href="#sec-6">6 MFlashKV 缓存规划器</a><a class="sub" href="#sec-6.1">6.1 提高平均命中率和最差层命中率</a><a class="sub" href="#sec-6.2">6.2 单层缓存规划</a><a class="sub" href="#sec-6.3">6.3 用预填充预热缓存</a><a class="" href="#sec-7">7 GPU 驱动的跨节点访问</a><a class="sub" href="#sec-7.1">7.1 GPU 驱动的 NVMe 队列</a><a class="sub" href="#sec-7.2">7.2 提前提交，在使用前完成</a><a class="" href="#sec-8">8 实验评估</a><a class="sub" href="#sec-8.1">8.1 实验设置</a><a class="sub" href="#sec-8.2">8.2 端到端服务性能</a><a class="sub" href="#sec-8.3">8.3 消融实验</a><a class="sub" href="#sec-8.4">8.4 模型质量与适配</a><a class="sub" href="#sec-8.5">8.5 GPU 驱动的 SSD 访问与扩展</a><a class="" href="#sec-9">9 讨论</a><a class="" href="#sec-10">10 相关工作</a><a class="" href="#sec-11">11 结论</a><a class="" href="#bib">参考文献</a><a href="#glossary">术语表</a></div></nav>
 <main id="reader" class="mode-split">
 <header class="paper-title">
 <h1>MFlashKV：面向高性能稀疏注意力服务的模型与存储协同设计</h1>
@@ -1938,6 +1950,27 @@ function updateTranslation(entry) {
   entry.toggle.setAttribute("aria-expanded", String(entry.expanded));
   entry.toggle.textContent = entry.expanded ? "收起中文翻译" : "展开中文翻译";
 }
+const columnWidth = document.querySelector("#column-width");
+const columnBalance = document.querySelector("#column-balance");
+const columnValue = document.querySelector("#column-balance-value");
+const wideComparison = matchMedia("(min-width: 676px)");
+function updateColumnControl() {
+  columnWidth.hidden = mode !== "split" || !wideComparison.matches;
+}
+function applyColumnBalance() {
+  const english = Number(columnBalance.value);
+  const chinese = 100 - english;
+  root.style.setProperty("--english-column", english + "fr");
+  root.style.setProperty("--chinese-column", chinese + "fr");
+  const text = "英文 " + english + "% · 中文 " + chinese + "%";
+  columnValue.value = text;
+  columnBalance.setAttribute("aria-valuetext", text);
+}
+columnBalance.value = recall("columnBalance") ?? "50";
+applyColumnBalance();
+columnBalance.addEventListener("input", applyColumnBalance);
+columnBalance.addEventListener("change", () => remember("columnBalance", columnBalance.value));
+wideComparison.addEventListener("change", updateColumnControl);
 function setMode(next, preservePosition = false) {
   const toolbarBottom = document.querySelector(".toolbar").getBoundingClientRect().bottom;
   const anchor = preservePosition ? pairs.find(pair => {
@@ -1946,6 +1979,7 @@ function setMode(next, preservePosition = false) {
   }) : null;
   const initialTop = anchor?.getBoundingClientRect().top;
   mode = next;
+  updateColumnControl();
   reader.className = "mode-" + mode;
   for (const button of layoutButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
@@ -2051,8 +2085,27 @@ function setSize(next) {
 sizeButton.addEventListener("click", () => setSize((sizes.indexOf(root.dataset.size) + 1) % sizes.length));
 setSize(Math.max(0, sizes.indexOf(recall("size"))));
 const mobile = matchMedia("(max-width: 950px)");
-const outline = document.querySelector("#outline");
-if (mobile.matches) outline.open = false;
+const outline = document.querySelector("#paper-directory");
+const shell = document.querySelector(".shell");
+const directoryToggle = document.querySelector("#directory-toggle");
+function directoryPreference() {
+  return mobile.matches ? "directoryNarrow" : "directoryWide";
+}
+function showDirectory(open) {
+  outline.hidden = !open;
+  shell.classList.toggle("directory-hidden", !open);
+  directoryToggle.setAttribute("aria-expanded", String(open));
+}
+function loadDirectory() {
+  const stored = recall(directoryPreference());
+  showDirectory(stored === null ? !mobile.matches : stored === "open");
+}
+directoryToggle.addEventListener("click", () => {
+  showDirectory(outline.hidden);
+  remember(directoryPreference(), outline.hidden ? "closed" : "open");
+});
+mobile.addEventListener("change", loadDirectory);
+loadDirectory();
 const settings = document.querySelector("#settings");
 settings.querySelector("a").addEventListener("click", () => { settings.open = false; });
 document.addEventListener("click", event => {
@@ -2086,7 +2139,7 @@ function schedulePosition() {
 }
 for (const link of links) {
   link.addEventListener("click", () => {
-    if (mobile.matches) outline.open = false;
+    if (mobile.matches) showDirectory(false);
     schedulePosition();
   });
 }
